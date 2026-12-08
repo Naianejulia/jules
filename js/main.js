@@ -4,25 +4,44 @@
   /* ---------- Menu mobile ---------- */
   var menuBtn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu');
+  var closeBtn = menu.querySelector('.menu__close');
   var desktop = window.matchMedia('(min-width: 860px)');
 
-  function setMenu(open) {
-    menu.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.textContent = open ? 'Fechar' : 'Menu';
-    document.body.classList.toggle('is-locked', open);
-    if (open) {
-      var first = menu.querySelector('a');
-      if (first) first.focus();
-    }
+  function openMenu() {
+    menu.hidden = false;
+    document.body.style.overflow = 'hidden';
+    menuBtn.setAttribute('aria-expanded', 'true');
+    closeBtn.focus();
   }
 
-  menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); }
+  function closeMenu(restoreFocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    document.body.style.overflow = '';
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus !== false) menuBtn.focus({ preventScroll: true });
+  }
+
+  menuBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  menu.addEventListener('click', function (e) {
+    // Num link, o foco segue o destino da âncora (o próximo Tab continua a partir da seção)
+    if (e.target.closest('a')) closeMenu(false);
   });
-  desktop.addEventListener('change', function (e) { if (e.matches && !menu.hidden) setMenu(false); });
+
+  document.addEventListener('keydown', function (e) {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { closeMenu(); return; }
+    if (e.key === 'Tab') {
+      // Mantém o foco dentro do menu enquanto ele está aberto
+      var items = menu.querySelectorAll('a, button');
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  desktop.addEventListener('change', function (e) { if (e.matches) closeMenu(); });
 
   /* ---------- Vídeos dos apps ---------- */
   var videos = Array.prototype.slice.call(document.querySelectorAll('video'));

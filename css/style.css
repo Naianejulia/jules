@@ -35,7 +35,6 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
-body.is-locked { overflow: hidden; }
 
 img, video { display: block; max-width: 100%; }
 a { color: var(--sage-dark); }
@@ -115,32 +114,65 @@ section[id] { scroll-margin-top: var(--header-h); }
 .nav > a:not(.btn):hover { color: var(--sage-dark); }
 
 .menu-btn {
-  display: none; border: 0; background: transparent; cursor: pointer;
-  font: 600 13px var(--font); letter-spacing: .12em; text-transform: uppercase;
-  color: var(--ink); padding: 14px 0;
+  display: none; align-items: center; gap: 8px;
+  border: 1px solid var(--ink); border-radius: 999px; background: transparent; cursor: pointer;
+  font: 600 12px/1 var(--font); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink); padding: 11px 16px;
 }
+.menu-btn:hover { background: #f3f3f3; }
 
+/* Menu mobile: fica fora do <header> (o backdrop-filter dele prenderia o position: fixed) */
 .menu {
-  position: fixed; left: 0; right: 0; top: var(--header-h); bottom: 0;
-  background: #fff; padding: 32px var(--pad-x);
-  display: flex; flex-direction: column; gap: 4px; overflow-y: auto;
+  position: fixed; inset: 0; z-index: 100;
+  background: #fff;
+  display: flex; flex-direction: column; overflow-y: auto;
+  animation: menu-in .2s ease-out;
 }
 .menu[hidden] { display: none; }
-.menu > a:not(.btn) {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 16px 0; border-bottom: 1px solid #eee;
-  text-decoration: none; color: var(--ink);
-  font-size: 36px; font-weight: 500; letter-spacing: -0.035em;
+@keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .menu { animation: none; } }
+
+.menu__top {
+  flex: none; height: var(--header-h); padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #eee;
 }
-.menu > a:not(.btn) span { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--gray-light); }
-.menu__cta { margin-top: auto; padding: 18px; }
+.menu__top img { height: 34px; width: auto; }
+.menu__close {
+  width: 48px; height: 48px; border-radius: 999px;
+  border: 1px solid var(--ink); background: #fff; color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.menu__close:hover { background: #f3f3f3; }
+
+.menu__links { display: flex; flex-direction: column; padding: 12px 20px; }
+.menu__links a {
+  display: grid; grid-template-columns: 36px 1fr auto; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid #eee;
+  color: var(--ink); text-decoration: none;
+}
+.menu__num { font-size: 12px; font-weight: 600; color: #9a9a9a; }
+.menu__name { font-size: 34px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+.menu__links svg { color: var(--sage); }
+.menu__links a:hover .menu__name { color: var(--sage-dark); }
+
+.menu__foot { margin-top: auto; padding: 28px 20px 24px; display: flex; flex-direction: column; gap: 20px; }
+.menu__contact { display: flex; align-items: center; gap: 14px; }
+.menu__contact img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; flex: none; }
+.menu__contact p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--gray); }
+.menu__cta {
+  display: block; width: 100%; text-align: center;
+  background: var(--ink); color: #fff; text-decoration: none;
+  border-radius: 999px; padding: 18px; font-weight: 600;
+}
+.menu__cta:hover { background: var(--sage-dark); color: #fff; }
 
 @media (max-width: 859.98px) {
   .nav { display: none; }
-  .menu-btn { display: block; }
+  .menu-btn { display: inline-flex; }
 }
 @media (min-width: 860px) {
-  .menu { display: none !important; }
+  .menu-btn, .menu { display: none !important; }
 }
 
 /* ---------- Hero ---------- */
