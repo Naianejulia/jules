@@ -1,862 +1,239 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>jules — fotografia · conteúdo · sites · apps</title>
-<meta name="description" content="Jules: estúdio criativo em Recife. Fotografia, conteúdo, sites e aplicativos com trabalho criativo e impacto real.">
-<link rel="icon" type="image/png" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
-<style>
-  :root{
-    --paper:#f8f4ec;
-    --ink:#1d1c1a;
-    --green:#2F4A3B;
-    --green-d:#263d31;
-    --sage:#A7B89C;
-    --sage-d:#87997C;
-    --cream:#ece5d6;
-    --line:rgba(29,28,26,.16);
-    --line-light:rgba(248,244,236,.18);
-    --muted:#5b5853;
-    --gutter:64px;
-    --section:clamp(96px, 11vw, 150px);
-    --ease:cubic-bezier(.2,.7,.1,1);
-    --serif:'Instrument Serif', Georgia, serif;
-    --sans:'Figtree', system-ui, sans-serif;
-  }
-
-  *,*::before,*::after{box-sizing:border-box;}
-  html{scroll-behavior:smooth; scroll-padding-top:80px;}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:var(--sans); font-weight:400; font-size:17px; line-height:1.6;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
-  img{max-width:100%; display:block;}
-  a{color:inherit; text-decoration:none;}
-  ul{margin:0; padding:0; list-style:none;}
-  button{font:inherit; color:inherit;}
-  :focus-visible{outline:2px solid var(--green); outline-offset:3px;}
-
-  .wrap{padding:0 var(--gutter); max-width:1600px; margin:0 auto;}
-  .section{padding:var(--section) 0;}
-
-  /* ---------- tipografia ---------- */
-  h1,h2,h3{font-family:var(--serif); font-weight:400; margin:0; letter-spacing:-.025em; line-height:.92;}
-  h1 em,h2 em,h3 em{font-style:italic;}
-  .h2{font-size:clamp(52px, 8.4vw, 136px);}
-  .label{
-    display:flex; align-items:baseline; gap:14px; margin:0 0 32px;
-    font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
-  }
-  .num{font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--sage-d); font-variant-numeric:tabular-nums;}
-  .lead{font-size:clamp(17px, 1.4vw, 20px); color:var(--muted); max-width:560px; margin:0;}
-  .tags{font-size:13px; color:var(--muted); letter-spacing:.02em;}
-
-  .sec-head{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:48px; align-items:end; margin-bottom:clamp(56px, 7vw, 96px);}
-
-  /* ---------- botões ---------- */
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:10px;
-    font-family:var(--sans); font-weight:600; font-size:15px; line-height:1;
-    padding:17px 24px; border-radius:4px; border:1px solid transparent; cursor:pointer;
-    transition:background .25s ease, color .25s ease, border-color .25s ease;
-    white-space:nowrap;
-  }
-  .btn svg{width:15px; height:15px; flex-shrink:0; transition:transform .25s var(--ease);}
-  .btn:hover svg{transform:translate(2px,-2px);}
-  .btn-dark{background:var(--ink); color:var(--paper);}
-  .btn-dark:hover{background:var(--green);}
-  .btn-green{background:var(--green); color:var(--paper);}
-  .btn-green:hover{background:var(--ink);}
-  .btn-outline{border-color:var(--ink); color:var(--ink); background:transparent;}
-  .btn-outline:hover{background:var(--ink); color:var(--paper);}
-  .btn-light{background:var(--paper); color:var(--ink);}
-  .btn-light:hover{background:var(--sage);}
-  .btn-outline-light{border-color:rgba(248,244,236,.5); color:var(--paper); background:transparent;}
-  .btn-outline-light:hover{background:var(--paper); color:var(--ink); border-color:var(--paper);}
-
-  .link-arrow{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; border-bottom:1px solid currentColor; padding-bottom:3px;}
-  .link-arrow svg{width:13px; height:13px; transition:transform .25s var(--ease);}
-  .link-arrow:hover svg{transform:translate(2px,-2px);}
-
-  /* ---------- logo ---------- */
-  .logo{font-family:'Baloo 2', sans-serif; font-weight:800; font-size:26px; letter-spacing:-.02em; line-height:1;}
-  .logo span{color:var(--green);}
-
-  /* ---------- header ---------- */
-  .header{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    background:rgba(248,244,236,.78);
-    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
-    border-bottom:1px solid transparent; transition:border-color .3s ease;
-  }
-  .header.scrolled{border-bottom-color:var(--line);}
-  .header-in{display:flex; align-items:center; justify-content:space-between; gap:24px; height:76px;}
-  .nav{display:flex; gap:36px;}
-  .nav a{font-size:15px; font-weight:500; position:relative; padding:4px 0;}
-  .nav a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .35s var(--ease);}
-  .nav a:hover::after{transform:scaleX(1);}
-  .header .btn{padding:13px 18px; font-size:14px;}
-  .menu-btn{display:none; background:transparent; border:1px solid var(--ink); border-radius:4px; padding:10px 16px; font-size:14px; font-weight:600; cursor:pointer;}
-
-  .menu{
-    position:fixed; inset:0; z-index:90; background:var(--paper);
-    padding:116px 20px 32px; display:flex; flex-direction:column;
-    opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s linear .35s;
-  }
-  body.menu-open{overflow:hidden;}
-  body.menu-open .menu{opacity:1; visibility:visible; transition:opacity .35s ease;}
-  .menu a.menu-link{
-    display:flex; align-items:baseline; gap:16px; padding:14px 0; border-top:1px solid var(--line);
-    font-family:var(--serif); font-size:clamp(48px, 14vw, 72px); line-height:1; letter-spacing:-.02em;
-  }
-  .menu a.menu-link:last-of-type{border-bottom:1px solid var(--line);}
-  .menu-foot{margin-top:auto;}
-  .menu-foot .btn{width:100%;}
-
-  /* ---------- hero ---------- */
-  .hero{padding:calc(76px + clamp(72px, 10vw, 140px)) 0 clamp(72px, 8vw, 112px);}
-  .hero-title{font-size:clamp(60px, 12.2vw, 176px); max-width:13ch; margin:0 0 clamp(36px, 4vw, 56px);}
-  .hero-title em{color:var(--green);}
-  .w{display:inline-block; overflow:hidden; vertical-align:top; padding:0 .06em .1em 0; margin:0 -.06em -.1em 0;}
-  .w > span{display:inline-block; transform:translateY(110%); animation:rise 1s var(--ease) forwards; animation-delay:calc(var(--i) * .1s + .15s);}
-  @keyframes rise{to{transform:translateY(0);}}
-  .hero-foot{display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap;}
-  .hero-ctas{display:flex; gap:12px; flex-wrap:wrap;}
-
-  /* ---------- marquee ---------- */
-  .marquee{overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:28px 0;}
-  .marquee-track{display:flex; gap:20px; width:max-content;}
-  .marquee.running .marquee-track{animation:marquee 70s linear infinite;}
-  .marquee:hover .marquee-track{animation-play-state:paused;}
-  @keyframes marquee{to{transform:translateX(calc(-50% - 10px));}}
-  .m-item{margin:0; flex:none;}
-  .m-item .m-media{height:340px; overflow:hidden; background:var(--cream);}
-  .m-item img{height:100%; width:100%; object-fit:cover;}
-  .m-item.t-photo .m-media{aspect-ratio:4/5;}
-  .m-item.t-site .m-media{aspect-ratio:16/11;}
-  .m-item.t-site img{object-position:top;}
-  .m-item.t-app .m-media{aspect-ratio:9/16; background:#0d0c0b;}
-  .m-item.t-app img{object-fit:contain;}
-  .m-item figcaption{display:flex; justify-content:space-between; gap:16px; margin-top:12px; font-size:14px; font-weight:500;}
-  .m-item figcaption span{color:var(--sage-d); font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;}
-
-  /* ---------- frentes ---------- */
-  .frentes-intro{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:48px; align-items:end; margin-bottom:clamp(56px, 7vw, 96px);}
-  .frentes{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px;}
-  .frente{border-top:1px solid var(--ink); padding-top:24px;}
-  .frente h3{font-size:clamp(36px, 3.4vw, 52px); margin:28px 0 16px;}
-  .frente p{margin:0 0 20px; color:var(--muted); font-size:16px;}
-  .frente ul{border-top:1px solid var(--line); margin-bottom:20px;}
-  .frente li{font-size:14px; padding:9px 0; border-bottom:1px solid var(--line);}
-
-  /* ---------- sites ---------- */
-  .feature{background:var(--cream); padding:clamp(28px, 4.5vw, 64px); display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px, 4.5vw, 64px); align-items:center;}
-  .feature h3{font-size:clamp(52px, 6.4vw, 104px); margin:24px 0 20px;}
-  .feature h3 em{color:var(--green);}
-  .feature p{margin:0 0 20px; color:var(--muted);}
-  .feature .tags{margin-bottom:28px;}
-  .browser{border:1px solid rgba(29,28,26,.22); background:var(--paper); box-shadow:0 30px 60px -40px rgba(29,28,26,.45);}
-  .browser-bar{display:flex; align-items:center; gap:12px; height:38px; padding:0 14px; border-bottom:1px solid rgba(29,28,26,.16); font-size:12px; color:var(--muted);}
-  .browser-bar i{display:block; width:28px; height:1px; background:rgba(29,28,26,.3);}
-  .browser-view{position:relative; aspect-ratio:16/11; overflow:hidden; background:var(--paper);}
-  .browser-view img{position:absolute; left:0; top:0; width:100%;}
-  .browser-view.scrolling img{animation:pagescroll 22s ease-in-out infinite alternate;}
-  @keyframes pagescroll{
-    0%,8%{top:0; transform:translateY(0);}
-    92%,100%{top:100%; transform:translateY(-100%);}
-  }
-  .browser-view .ph-empty{position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; gap:8px; text-align:center; padding:24px;}
-  .browser-view.missing img{display:none;}
-  .browser-view.missing .ph-empty{display:flex;}
-  .ph-empty strong{font-family:var(--serif); font-weight:400; font-size:clamp(40px, 5vw, 72px); line-height:.95; letter-spacing:-.02em;}
-  .ph-empty span{font-size:13px; color:var(--muted);}
-
-  .rows{margin-top:clamp(64px, 8vw, 112px); border-bottom:1px solid var(--line);}
-  .row{
-    position:relative; display:grid; grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr) 40px; gap:32px; align-items:center;
-    padding:36px 0; border-top:1px solid var(--line);
-  }
-  .row-name{font-family:var(--serif); font-size:clamp(40px, 5vw, 80px); line-height:.95; letter-spacing:-.02em; transition:transform .6s var(--ease), color .3s ease;}
-  .row-desc{font-size:15px; color:var(--muted); transition:transform .6s var(--ease);}
-  .row-desc .tags{display:block; margin-top:8px; color:var(--sage-d); font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase;}
-  .row-arrow{justify-self:end; width:22px; height:22px; transition:transform .5s var(--ease);}
-  .row-img{display:none;}
-  .row:hover .row-name{transform:translateX(28px); color:var(--green);}
-  .row:hover .row-desc{transform:translateX(12px);}
-  .row:hover .row-arrow{transform:translate(4px,-4px);}
-  .rows-more{display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; padding:32px 0 0;}
-  .rows-more p{margin:0; color:var(--muted); max-width:520px;}
-
-  .cursor-preview{position:fixed; top:0; left:0; z-index:80; width:min(380px, 30vw); pointer-events:none; will-change:transform;}
-  .cursor-preview-in{aspect-ratio:16/10; overflow:hidden; background:var(--cream); opacity:0; transform:scale(.88); transition:opacity .3s ease, transform .5s var(--ease); box-shadow:0 30px 60px -30px rgba(29,28,26,.5);}
-  .cursor-preview.on .cursor-preview-in{opacity:1; transform:scale(1);}
-  .cursor-preview img{width:100%; height:100%; object-fit:cover; object-position:top;}
-
-  /* ---------- apps ---------- */
-  .apps{background:var(--green); color:var(--paper);}
-  .apps .num{color:var(--sage);}
-  .apps .lead,.apps .tags{color:rgba(248,244,236,.72);}
-  .apps .h2 em{color:var(--sage);}
-  .app-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(24px, 3vw, 40px);}
-  .app{border-top:1px solid var(--line-light); padding-top:24px; display:flex; flex-direction:column;}
-  .app-stage{position:relative; height:clamp(420px, 40vw, 560px); background:var(--green-d); margin:24px 0 32px; display:flex; align-items:center; justify-content:center; gap:clamp(12px, 2vw, 24px); overflow:hidden;}
-  .phone{width:clamp(120px, 11vw, 180px); padding:0; border:0; background:transparent; cursor:zoom-in; animation:float 6s ease-in-out infinite;}
-  .phone:nth-child(2){animation-delay:-2s; margin-top:72px;}
-  .phone:nth-child(3){animation-delay:-4s; margin-top:-40px;}
-  .phone img{width:100%; border-radius:12px; box-shadow:0 30px 50px -24px rgba(0,0,0,.6);}
-  .phone-empty{width:clamp(120px, 11vw, 180px); aspect-ratio:9/19.5; border:1px solid var(--line-light); border-radius:12px; display:flex; align-items:center; justify-content:center; text-align:center; padding:12px; font-family:var(--serif); font-size:24px; line-height:1; color:rgba(248,244,236,.7);}
-  @keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
-  .app h3{font-size:clamp(44px, 4.4vw, 72px); margin:0 0 16px;}
-  .app p{margin:0 0 16px; color:rgba(248,244,236,.78); max-width:520px;}
-  .app .tags{margin-bottom:28px;}
-  .app-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-top:auto;}
-  .apps-cta{margin-top:clamp(56px, 7vw, 96px); border-top:1px solid var(--line-light); padding-top:32px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;}
-  .apps-cta h3{font-size:clamp(32px, 3.4vw, 52px);}
-  .apps-cta p{margin:10px 0 0; color:rgba(248,244,236,.72);}
-
-  /* ---------- fotografia ---------- */
-  .tabs{display:flex; gap:clamp(20px, 3vw, 44px); border-bottom:1px solid var(--line); margin-bottom:40px; overflow-x:auto; scrollbar-width:none;}
-  .tabs::-webkit-scrollbar{display:none;}
-  .tab{background:none; border:0; border-bottom:1px solid transparent; margin-bottom:-1px; padding:0 0 16px; cursor:pointer; font-size:17px; font-weight:500; color:var(--muted); white-space:nowrap; transition:color .25s ease, border-color .25s ease;}
-  .tab sup{font-size:11px; font-weight:600; color:var(--sage-d); margin-left:4px;}
-  .tab:hover{color:var(--ink);}
-  .tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--ink);}
-  .tab-meta{font-size:13px; color:var(--muted); margin:-16px 0 32px;}
-  .gallery{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px;}
-  .gallery[hidden]{display:none;}
-  .ph{position:relative; margin:0; padding:0; border:0; background:var(--cream); aspect-ratio:4/5; overflow:hidden; cursor:zoom-in;}
-  .ph img{width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--ease);}
-  .ph:hover img{transform:scale(1.06);}
-
-  /* ---------- contato ---------- */
-  .contato{background:var(--ink); color:var(--paper);}
-  .contato .num{color:var(--sage);}
-  .contato h2{font-size:clamp(64px, 12.2vw, 176px); max-width:11ch; margin-bottom:clamp(40px, 5vw, 64px);}
-  .contato h2 em{color:var(--sage);}
-  .contato .lead{color:rgba(248,244,236,.7); margin-bottom:36px;}
-  .contato .btn-light{font-size:clamp(16px, 1.6vw, 20px); padding:22px 28px;}
-  .topics{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px; margin-top:clamp(72px, 9vw, 120px);}
-  .topic{border-top:1px solid var(--line-light); padding-top:20px; display:flex; flex-direction:column; gap:6px;}
-  .topic strong{font-weight:600; display:flex; justify-content:space-between; gap:12px;}
-  .topic strong svg{width:14px; height:14px; transition:transform .25s var(--ease);}
-  .topic:hover strong svg{transform:translate(2px,-2px);}
-  .topic span{font-size:14px; color:rgba(248,244,236,.6);}
-  .footer{background:var(--ink); color:var(--paper);}
-  .footer-in{display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; padding:32px 0 40px; border-top:1px solid var(--line-light); font-size:14px; color:rgba(248,244,236,.6);}
-  .footer .logo{color:var(--paper);}
-  .footer .logo span{color:var(--sage);}
-
-  /* ---------- lightbox ---------- */
-  .lightbox{position:fixed; inset:0; z-index:300; background:rgba(20,19,18,.94); display:none; align-items:center; justify-content:center; padding:72px 20px;}
-  .lightbox.active{display:flex;}
-  .lightbox img{max-width:min(1000px, 92vw); max-height:82vh; object-fit:contain;}
-  .lb-btn{position:absolute; background:transparent; color:var(--paper); border:1px solid rgba(248,244,236,.35); border-radius:4px; padding:11px 16px; font-size:14px; font-weight:600; cursor:pointer;}
-  .lb-btn:hover{background:var(--paper); color:var(--ink);}
-  .lb-close{top:20px; right:20px;}
-  .lb-prev{left:20px; top:50%; transform:translateY(-50%);}
-  .lb-next{right:20px; top:50%; transform:translateY(-50%);}
-  .lb-count{position:absolute; top:30px; left:20px; font-size:13px; color:rgba(248,244,236,.6); font-variant-numeric:tabular-nums;}
-
-  /* ---------- demo do onboarding ---------- */
-  .demo{position:fixed; inset:0; z-index:310; background:rgba(20,19,18,.95); display:none; align-items:center; justify-content:center; flex-direction:column; gap:18px; padding:28px;}
-  .demo.active{display:flex;}
-  .demo-frame{position:relative; width:min(320px, 80vw);}
-  .demo-frame img{width:100%; border-radius:12px;}
-  .demo-bars{display:flex; gap:6px; width:min(320px, 80vw);}
-  .demo-bars span{flex:1; height:2px; background:rgba(248,244,236,.2);}
-  .demo-bars span.on{background:var(--sage);}
-  .demo-nav{display:flex; gap:12px;}
-  .demo-close{position:absolute; top:-44px; right:0; background:transparent; border:0; cursor:pointer; font-size:13px; font-weight:600; color:rgba(248,244,236,.7);}
-
-  /* ---------- reveal ---------- */
-  .js .reveal{opacity:0; transform:translateY(32px); transition:opacity 1s var(--ease), transform 1s var(--ease);}
-  .js .reveal.in{opacity:1; transform:none;}
-
-  /* =========================================================
-     RESPONSIVO
-     ========================================================= */
-  @media (max-width:1100px){
-    .frentes{grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:56px;}
-    .topics{grid-template-columns:repeat(2, minmax(0,1fr));}
-    .feature{grid-template-columns:1fr;}
-    .app-grid{grid-template-columns:1fr; row-gap:72px;}
-  }
-
-  @media (max-width:860px){
-    :root{--gutter:20px;}
-    body{font-size:16px;}
-    .nav, .header .btn{display:none;}
-    .menu-btn{display:inline-block;}
-    .header-in{height:68px;}
-    .logo{font-size:24px;}
-
-    .hero{padding-top:calc(68px + 64px);}
-    .hero-ctas{width:100%;}
-    .hero-ctas .btn{flex:1;}
-
-    .sec-head, .frentes-intro{grid-template-columns:1fr; gap:24px;}
-    .marquee{padding:20px 0;}
-    .m-item .m-media{height:240px;}
-    .marquee-track{gap:14px;}
-    @keyframes marquee{to{transform:translateX(calc(-50% - 7px));}}
-
-    .frentes{grid-template-columns:1fr; row-gap:48px;}
-
-    .rows{border-bottom:0; display:grid; gap:40px;}
-    .row{grid-template-columns:1fr; gap:12px; padding:0; border-top:0;}
-    .row-img{display:block; order:-1; aspect-ratio:16/10; width:100%; object-fit:cover; object-position:top; background:var(--cream); margin-bottom:8px;}
-    .row-num{display:none;}
-    .row-arrow{display:none;}
-    .row-name{font-size:44px;}
-    .row:hover .row-name, .row:hover .row-desc{transform:none;}
-    .cursor-preview{display:none;}
-
-    .app-stage{height:380px;}
-    .phone:nth-child(3){display:none;}
-    .app-ctas .btn{flex:1;}
-    .apps-cta .btn{width:100%;}
-
-    .gallery{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
-
-    .contato .btn-light{width:100%; white-space:normal;}
-    .topics{grid-template-columns:1fr; gap:0;}
-    .topic{padding:18px 0;}
-    .lb-prev,.lb-next{top:auto; bottom:20px; transform:none;}
-  }
-
-  @media (max-width:480px){
-    .gallery{grid-template-columns:1fr;}
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *,*::before,*::after{animation:none !important; transition:none !important;}
-    .w > span{transform:none;}
-    .js .reveal{opacity:1; transform:none;}
-    .marquee{overflow-x:auto;}
-    .browser-view.scrolling img{top:0; transform:none;}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jules · Estúdio criativo em Recife</title>
+  <meta name="description" content="Fotografia, conteúdo, sites e apps. Estúdio criativo da Julia (Jules), em Recife.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="img/capa-praia.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- ============ HEADER ============ -->
-<header class="header" id="header">
-  <div class="wrap header-in">
-    <a href="#hero" class="logo" aria-label="jules — início">jules<span>.</span></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="#sites">Sites</a>
-      <a href="#apps">Apps</a>
-      <a href="#fotografia">Fotografia</a>
-      <a href="#contato">Contato</a>
+  <header class="header" id="topo">
+    <div class="header__bar container">
+      <a href="#topo" class="header__logo" aria-label="Jules, voltar ao topo">
+        <img src="img/logo/wordmark-ink.webp" alt="Jules" width="48" height="34">
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <a href="#estudio">Estúdio</a>
+        <a href="#sites">Sites</a>
+        <a href="#apps">Apps</a>
+        <a href="#fotografia">Fotografia</a>
+        <a class="btn btn--dark btn--sm" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Vim%20pelo%20site%20e%20quero%20conversar." target="_blank" rel="noopener">Orçamento</a>
+      </nav>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+
+    <nav class="menu" id="menu" aria-label="Menu" hidden>
+      <a href="#estudio">Estúdio <span>01</span></a>
+      <a href="#sites">Sites <span>02</span></a>
+      <a href="#apps">Apps <span>03</span></a>
+      <a href="#fotografia">Fotografia <span>04</span></a>
+      <a href="#contato">Contato <span>05</span></a>
+      <a class="btn btn--dark menu__cta" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Vim%20pelo%20site%20e%20quero%20conversar." target="_blank" rel="noopener">Falar no WhatsApp</a>
     </nav>
-    <a class="btn btn-dark" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">Pedir orçamento</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  </div>
-</header>
+  </header>
 
-<!-- ============ MENU MOBILE ============ -->
-<div class="menu" id="menu" aria-hidden="true">
-  <a class="menu-link" href="#sites"><span class="num">01</span>Sites</a>
-  <a class="menu-link" href="#apps"><span class="num">02</span>Apps</a>
-  <a class="menu-link" href="#fotografia"><span class="num">03</span>Fotografia</a>
-  <a class="menu-link" href="#contato"><span class="num">04</span>Contato</a>
-  <div class="menu-foot">
-    <a class="btn btn-dark" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">Pedir orçamento</a>
-  </div>
-</div>
-
-<main>
-
-<!-- ============ HERO ============ -->
-<section class="hero" id="hero">
-  <div class="wrap">
-    <p class="label">Estúdio criativo · Recife, PE</p>
-    <h1 class="hero-title" aria-label="Trabalho criativo que gera impacto real.">
-      <span class="w" aria-hidden="true"><span style="--i:0">Trabalho</span></span>
-      <span class="w" aria-hidden="true"><span style="--i:1">criativo</span></span>
-      <span class="w" aria-hidden="true"><span style="--i:2">que</span></span>
-      <span class="w" aria-hidden="true"><span style="--i:3">gera</span></span>
-      <em class="w" aria-hidden="true"><span style="--i:4">impacto</span></em>
-      <em class="w" aria-hidden="true"><span style="--i:5">real.</span></em>
-    </h1>
-    <div class="hero-foot">
-      <p class="lead">Jules é um estúdio de uma pessoa só: registra histórias em fotos, dá voz a marcas com conteúdo e coloca ideias no ar com sites e apps. Um olhar, quatro formas de fazer acontecer.</p>
-      <div class="hero-ctas">
-        <a href="#sites" class="btn btn-green">Ver trabalhos</a>
-        <a href="https://wa.me/5581996223189?text=Oi%20Jules!%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener" class="btn btn-outline">Ei, fala comigo</a>
+  <main id="conteudo">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__photo">
+        <img src="img/capa-praia.webp" alt="Ensaio de gestante na praia, ao pôr do sol" width="819" height="1456" fetchpriority="high">
+        <span class="hero__caption">Ensaio de gestante · Recife</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" id="marquee" aria-label="Seleção de trabalhos">
-  <div class="marquee-track">
-    <figure class="m-item t-photo"><div class="m-media"><img src="img/gestantes/gestante-01.png" alt="Casal em ensaio de gestante, abraçados"></div><figcaption>Ensaio de gestante <span>Foto</span></figcaption></figure>
-    <figure class="m-item t-site"><div class="m-media"><img src="img/atelie-cida.png" alt="Loja virtual Ateliê da Cida"></div><figcaption>Ateliê da Cida <span>Site</span></figcaption></figure>
-    <figure class="m-item t-app"><div class="m-media"><img src="img/app/gb-01.png" alt="App Guilherme Barbeiro"></div><figcaption>Guilherme Barbeiro <span>App</span></figcaption></figure>
-    <figure class="m-item t-site"><div class="m-media"><img src="img/teampedro.png" alt="Site Team Pedro"></div><figcaption>Team Pedro <span>Site</span></figcaption></figure>
-    <figure class="m-item t-app"><div class="m-media"><img src="img/app/rs-01.png" alt="Tela de boas-vindas do Running Sheets"></div><figcaption>Running Sheets <span>App</span></figcaption></figure>
-    <figure class="m-item t-photo"><div class="m-media"><img src="img/casamentos/wedding-01.png" alt="Noiva em momento de celebração"></div><figcaption>Casamento <span>Foto</span></figcaption></figure>
-    <figure class="m-item t-site"><div class="m-media"><img src="img/teamWR.png" alt="Site WR Team"></div><figcaption>WR Team <span>Site</span></figcaption></figure>
-    <figure class="m-item t-photo"><div class="m-media"><img src="img/partos/Captura de tela 2026-07-29 161731.png" alt="Momento de carinho com família e bebê recém-nascido"></div><figcaption>Recém-nascido <span>Foto</span></figcaption></figure>
-    <figure class="m-item t-app"><div class="m-media"><img src="img/app/rs-03.png" alt="Escolha do objetivo no Running Sheets"></div><figcaption>Running Sheets <span>App</span></figcaption></figure>
-    <figure class="m-item t-site"><div class="m-media"><img src="img/teamfelipe.png" alt="Site Luiz Felipe System"></div><figcaption>Luiz Felipe System <span>Site</span></figcaption></figure>
-    <figure class="m-item t-photo"><div class="m-media"><img src="img/gestantes/gestante-03.png" alt="Casal na praia durante ensaio de gestante"></div><figcaption>Ensaio de gestante <span>Foto</span></figcaption></figure>
-    <figure class="m-item t-photo"><div class="m-media"><img src="img/image.png" alt="Casal em momento de carinho, fotografado pela Jules"></div><figcaption>Ensaio de casal <span>Foto</span></figcaption></figure>
-    <figure class="m-item t-site"><div class="m-media"><img src="img/teamsthefany.png" alt="Site SC Team"></div><figcaption>SC Team <span>Site</span></figcaption></figure>
-    <figure class="m-item t-photo"><div class="m-media"><img src="img/casamentos/wedding-04.png" alt="Família celebrando com bolo e flores"></div><figcaption>Celebração <span>Foto</span></figcaption></figure>
-  </div>
-</div>
-
-<!-- ============ FRENTES ============ -->
-<section class="section" id="sobre">
-  <div class="wrap">
-    <div class="frentes-intro reveal">
-      <div>
-        <p class="label"><span class="num">01</span>O estúdio</p>
-        <h2 class="h2">Um estúdio, <em>quatro</em> frentes.</h2>
+      <div class="hero__body">
+        <span class="label label--sage">Estúdio criativo em Recife</span>
+        <h1 id="hero-title" class="title title--xl">Trabalho criativo que gera impacto real.</h1>
+        <p class="lead">Oi! Eu sou a Julia, mas pode me chamar de Jules. Registro histórias em fotos, dou voz a marcas e coloco ideias no ar com sites e apps.</p>
+        <ol class="fronts-list">
+          <li><a href="#fotografia"><span class="num">01</span><span class="fronts-list__title">Fotografia</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#contato"><span class="num">02</span><span class="fronts-list__title">Conteúdo</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#sites"><span class="num">03</span><span class="fronts-list__title">Sites</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#apps"><span class="num">04</span><span class="fronts-list__title">Apps</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ol>
+        <div class="actions">
+          <a class="btn btn--dark" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Vim%20pelo%20site%20e%20quero%20conversar." target="_blank" rel="noopener">Falar comigo</a>
+          <a class="btn btn--outline" href="#sites">Ver trabalhos</a>
+        </div>
       </div>
-      <p class="lead">Nem toda marca cabe em uma caixinha só. A fotografia registra o que importa, o conteúdo dá forma e voz pra uma marca, e sites e apps transformam tudo isso em algo que funciona de verdade, no ar, 24h por dia.</p>
-    </div>
+    </section>
 
-    <div class="frentes">
-      <article class="frente reveal">
-        <span class="num">01</span>
-        <h3>Fotografia</h3>
-        <p>Ensaios de gestante, casamento, parto e celebrações — sempre com um olhar sensível pro que é único em cada história.</p>
-      </article>
-      <article class="frente reveal">
-        <span class="num">02</span>
-        <h3>Conteúdo</h3>
-        <p>Identidade, conteúdo e estratégia pra marcas que querem parar de gritar no vazio e começar a se comunicar de verdade.</p>
-        <ul>
-          <li>Identidade &amp; Branding</li>
-          <li>Social Media</li>
-          <li>Conteúdo &amp; Copywriting</li>
-          <li>Estratégia &amp; Posicionamento</li>
-          <li>Resultados &amp; Métricas</li>
+    <!-- 2. Estúdio -->
+    <section class="section container" id="estudio" aria-labelledby="estudio-title">
+      <div class="split">
+        <div class="studio__photo">
+          <img src="img/capa-pb.webp" alt="Ensaio de gestante em estúdio, em preto e branco" width="819" height="1296" loading="lazy">
+        </div>
+        <div class="studio__body">
+          <img class="studio__mono" src="img/logo/j-sage.webp" alt="Monograma J da Jules" width="72" height="72" loading="lazy">
+          <h2 id="estudio-title" class="title title--lg">Um estúdio, quatro frentes.</h2>
+          <p class="lead lead--wide">Cada frente completa a outra. Dá pra contratar uma só ou juntar tudo num projeto.</p>
+          <div class="fronts-grid">
+            <article>
+              <span class="num num--sage">01</span>
+              <h3 class="title title--sm">Fotografia</h3>
+              <p>Gestantes, casamentos, parto e celebrações, com um olhar sensível pro que é único.</p>
+            </article>
+            <article>
+              <span class="num num--sage">02</span>
+              <h3 class="title title--sm">Conteúdo</h3>
+              <p>Identidade, social media, copy e posicionamento pra marcas que querem se comunicar de verdade.</p>
+            </article>
+            <article>
+              <span class="num num--sage">03</span>
+              <h3 class="title title--sm">Sites</h3>
+              <p>Sites e sistemas rápidos, bonitos e sob medida, do briefing ao ar.</p>
+            </article>
+            <article>
+              <span class="num num--sage">04</span>
+              <h3 class="title title--sm">Apps</h3>
+              <p>Aplicativos do briefing à publicação nas lojas, com o mesmo acabamento dos sites.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Sites -->
+    <section class="section section--flush-top container" id="sites" aria-labelledby="sites-title">
+      <div class="section-head">
+        <h2 id="sites-title" class="title title--lg title--narrow">Sites que já saíram do papel.</h2>
+        <p class="section-head__text">De landing pages a sistemas completos, sempre pensados pra quem vai usar de verdade.</p>
+      </div>
+
+      <a class="featured" href="https://ateliedacida.com.br/" target="_blank" rel="noopener">
+        <div class="shot shot--wide">
+          <img src="img/atelie-cida.webp" alt="Página inicial do site Ateliê da Cida" width="1195" height="921" loading="lazy">
+        </div>
+        <div class="featured__meta">
+          <span class="title title--md">Ateliê da Cida <span aria-hidden="true">↗</span></span>
+          <span class="featured__desc">Loja virtual de papelaria criativa: lançamentos, categorias, busca, favoritos e sacola, com retirada no ateliê ou entrega em Recife.</span>
+        </div>
+      </a>
+
+      <div class="sites-grid">
+        <a class="site-card" href="https://teampedro.ndev.app.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/teampedro.webp" alt="Página inicial do site Team Pedro" width="1200" height="554" loading="lazy"></div>
+          <div class="site-card__meta"><span class="title title--card">Team Pedro</span><span class="label label--muted">Landing page</span></div>
+        </a>
+        <a class="site-card" href="https://luiz-felipe-system.vercel.app/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/teamfelipe.webp" alt="Página inicial do site Luiz Felipe System" width="1200" height="555" loading="lazy"></div>
+          <div class="site-card__meta"><span class="title title--card">Luiz Felipe System</span><span class="label label--muted">Sistema</span></div>
+        </a>
+        <a class="site-card" href="https://wrteam.ndev.app.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/teamwr.webp" alt="Página inicial do site WR Team" width="1200" height="551" loading="lazy"></div>
+          <div class="site-card__meta"><span class="title title--card">WR Team</span><span class="label label--muted">Landing page</span></div>
+        </a>
+        <a class="site-card" href="https://scteam.ndev.app.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/teamsc.webp" alt="Página inicial do site SC Team" width="1200" height="555" loading="lazy"></div>
+          <div class="site-card__meta"><span class="title title--card">SC Team</span><span class="label label--muted">Landing page</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Apps -->
+    <section class="apps" id="apps" aria-labelledby="apps-title">
+      <div class="section container split split--apps">
+        <div class="apps__body">
+          <h2 id="apps-title" class="title title--lg title--narrow">Apps que cabem no bolso de quem usa.</h2>
+          <p class="lead lead--sage">Do briefing à publicação nas lojas, com o mesmo cuidado dos sites.</p>
+          <ul class="apps-list">
+            <li>
+              <a href="https://guilherme.barbeiro.ndev.app.br/" target="_blank" rel="noopener">
+                <span class="title title--sm">Guilherme Barbeiro <span aria-hidden="true">↗</span></span>
+                <span class="apps-list__desc">O cliente agenda horário, recebe avisos do mural e entra no clube de assinatura.</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://running-sheets.ndev.app.br/onboarding" target="_blank" rel="noopener">
+                <span class="title title--sm">Running Sheets <span aria-hidden="true">↗</span></span>
+                <span class="apps-list__desc">O professor organiza treinos por blocos e acompanha a turma; o aluno vê a própria evolução.</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="phones">
+          <div class="phone">
+            <video src="video/app-1903.mp4" poster="img/gb-01.webp" autoplay muted loop playsinline preload="auto" aria-label="Demonstração do app Guilherme Barbeiro"></video>
+          </div>
+          <div class="phone phone--offset">
+            <video src="video/running-sheets.mp4" poster="img/rs-01.webp" autoplay muted loop playsinline preload="auto" aria-label="Demonstração do app Running Sheets"></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Fotografia -->
+    <section class="section photo" id="fotografia" aria-labelledby="foto-title">
+      <div class="container photo__head">
+        <div class="photo__intro">
+          <h2 id="foto-title" class="title title--lg title--narrow">Momentos que já registrei.</h2>
+          <div class="tabs" role="tablist" aria-label="Categorias de fotografia">
+            <button class="tab" type="button" role="tab" id="tab-gestantes" aria-controls="gal-gestantes" aria-selected="true">Gestantes</button>
+            <button class="tab" type="button" role="tab" id="tab-casamentos" aria-controls="gal-casamentos" aria-selected="false" tabindex="-1">Casamentos e celebrações</button>
+            <button class="tab" type="button" role="tab" id="tab-partos" aria-controls="gal-partos" aria-selected="false" tabindex="-1">Parto e recém-nascidos</button>
+          </div>
+        </div>
+        <div class="arrows">
+          <button class="arrow" type="button" data-dir="-1" aria-label="Foto anterior"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+          <button class="arrow arrow--dark" type="button" data-dir="1" aria-label="Próxima foto"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="gallery" role="tabpanel" id="gal-gestantes" aria-labelledby="tab-gestantes" tabindex="0">
+        <figure><div class="gallery__img"><img src="img/capa-pb.webp" alt="Ensaio de gestante em estúdio" width="819" height="1296" loading="lazy"></div><figcaption>Ensaio de gestante em estúdio</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/capa-praia.webp" alt="Ensaio de gestante na praia, pôr do sol" width="819" height="1456" loading="lazy"></div><figcaption>Ensaio de gestante na praia, pôr do sol</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/gestante-01.webp" alt="Ensaio de casal gestante, em estúdio" width="649" height="806" loading="lazy"></div><figcaption>Ensaio de casal gestante, em estúdio</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/gestante-02.webp" alt="Ensaio de gestante, luz natural" width="645" height="805" loading="lazy"></div><figcaption>Ensaio de gestante, luz natural</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/gestante-03.webp" alt="Ensaio de gestante na praia" width="647" height="802" loading="lazy"></div><figcaption>Ensaio de gestante na praia</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/casal.webp" alt="Ensaio de casal" width="632" height="632" loading="lazy"></div><figcaption>Ensaio de casal</figcaption></figure>
+      </div>
+
+      <div class="gallery" role="tabpanel" id="gal-casamentos" aria-labelledby="tab-casamentos" tabindex="0" hidden>
+        <figure><div class="gallery__img"><img src="img/wedding-04.webp" alt="Casamento ao ar livre" width="1086" height="1448" loading="lazy"></div><figcaption>Casamento ao ar livre</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/wedding-03.webp" alt="Celebração em família" width="1448" height="1086" loading="lazy"></div><figcaption>Celebração em família</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/wedding-02.webp" alt="Alianças" width="647" height="812" loading="lazy"></div><figcaption>Alianças</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/wedding-01.webp" alt="Primeira comunhão" width="652" height="811" loading="lazy"></div><figcaption>Primeira comunhão</figcaption></figure>
+      </div>
+
+      <div class="gallery" role="tabpanel" id="gal-partos" aria-labelledby="tab-partos" tabindex="0" hidden>
+        <figure><div class="gallery__img"><img src="img/parto-03.webp" alt="Trabalho de parto" width="649" height="810" loading="lazy"></div><figcaption>Trabalho de parto</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/parto-02.webp" alt="Os primeiros minutos" width="639" height="803" loading="lazy"></div><figcaption>Os primeiros minutos</figcaption></figure>
+        <figure><div class="gallery__img"><img src="img/parto-01.webp" alt="Mãe e recém-nascido" width="809" height="546" loading="lazy"></div><figcaption>Mãe e recém-nascido</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 6. Contato -->
+    <section class="contact" id="contato" aria-labelledby="contato-title">
+      <div class="container contact__inner">
+        <h2 id="contato-title" class="title contact__title">Vamos criar algo real?</h2>
+        <p class="contact__lead">Conta rapidinho o que você precisa e eu te respondo pessoalmente no WhatsApp.</p>
+        <a class="btn btn--sage btn--lg" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Vim%20pelo%20site%20e%20quero%20conversar." target="_blank" rel="noopener">WhatsApp (81) 99622-3189</a>
+
+        <ul class="topics">
+          <li><a href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20saber%20sobre%20ensaios." target="_blank" rel="noopener"><span class="title title--topic">Fotografia <span aria-hidden="true">↗</span></span><span class="topics__sub">Ensaios e eventos</span></a></li>
+          <li><a href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20saber%20sobre%20conte%C3%BAdo." target="_blank" rel="noopener"><span class="title title--topic">Conteúdo <span aria-hidden="true">↗</span></span><span class="topics__sub">Branding, social media e ads</span></a></li>
+          <li><a href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20um%20site." target="_blank" rel="noopener"><span class="title title--topic">Sites <span aria-hidden="true">↗</span></span><span class="topics__sub">Landing pages e sistemas</span></a></li>
+          <li><a href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20um%20app." target="_blank" rel="noopener"><span class="title title--topic">Apps <span aria-hidden="true">↗</span></span><span class="topics__sub">Do zero à loja</span></a></li>
         </ul>
-        <a class="link-arrow" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20marketing." target="_blank" rel="noopener">Conversar sobre marketing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="frente reveal">
-        <span class="num">03</span>
-        <h3>Sites</h3>
-        <p>Sites e sistemas rápidos, bonitos e sob medida — do briefing ao ar, sem enrolação e sem template genérico.</p>
-      </article>
-      <article class="frente reveal">
-        <span class="num">04</span>
-        <h3>Apps</h3>
-        <p>Aplicativos do briefing à publicação nas lojas, com a mesma régua de acabamento dos sites.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
-<!-- ============ SITES ============ -->
-<section class="section" id="sites" style="padding-top:0;">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="label"><span class="num">02</span>Sites</p>
-        <h2 class="h2">Sites que já saíram do <em>papel.</em></h2>
+        <footer class="footer">
+          <img src="img/logo/full-cream.webp" alt="Jules Fotografia" width="79" height="64" loading="lazy">
+          <span>Recife, PE · @jules.frame · © 2026 Jules</span>
+        </footer>
       </div>
-      <p class="lead">De landing pages a sistemas completos, sempre pensados pra quem vai usar de verdade.</p>
-    </div>
+    </section>
+  </main>
 
-    <!-- Destaque: Ateliê da Cida -->
-    <article class="feature reveal">
-      <div>
-        <span class="num">Destaque</span>
-        <h3>Ateliê da <em>Cida</em></h3>
-        <p>Loja virtual de papelaria criativa: vitrine de lançamentos, categorias, busca, favoritos e sacola, com retirada no ateliê ou entrega em Recife e região.</p>
-        <p class="tags">E-commerce · Papelaria</p>
-        <a class="btn btn-dark" href="https://ateliedacida.com.br/" target="_blank" rel="noopener">Ver site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-      </div>
-      <div class="browser">
-        <div class="browser-bar"><i></i><span>ateliedacida.com.br</span></div>
-        <div class="browser-view" id="featureView">
-          <img src="img/atelie-cida.png" alt="Página do site Ateliê da Cida">
-          <div class="ph-empty" aria-hidden="true"><strong>Ateliê da Cida</strong><span>print em breve</span></div>
-        </div>
-      </div>
-    </article>
-
-    <div class="rows" id="rows">
-      <a class="row reveal" href="https://teampedro.ndev.app.br/" target="_blank" rel="noopener" data-preview="img/teampedro.png">
-        <img class="row-img" src="img/teampedro.png" loading="lazy" alt="Site Team Pedro">
-        <span class="num row-num">01</span>
-        <span class="row-name">Team Pedro</span>
-        <span class="row-desc">Site institucional para personal trainer, com apresentação de serviços e captação de novos alunos direto pelo WhatsApp.<span class="tags">Landing page · Fitness</span></span>
-        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </a>
-      <a class="row reveal" href="https://luiz-felipe-system.vercel.app/" target="_blank" rel="noopener" data-preview="img/teamfelipe.png">
-        <img class="row-img" src="img/teamfelipe.png" loading="lazy" alt="Site Luiz Felipe System">
-        <span class="num row-num">02</span>
-        <span class="row-name">Luiz Felipe System</span>
-        <span class="row-desc">Plataforma para personal trainer especializado em corrida e performance, com estrutura pensada pra conversão de leads.<span class="tags">Sistema · Performance</span></span>
-        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </a>
-      <a class="row reveal" href="https://wrteam.ndev.app.br/" target="_blank" rel="noopener" data-preview="img/teamWR.png">
-        <img class="row-img" src="img/teamWR.png" loading="lazy" alt="Site WR Team">
-        <span class="num row-num">03</span>
-        <span class="row-name">WR Team</span>
-        <span class="row-desc">Site para especialista em performance, emagrecimento e reabilitação, com consultoria online e treinos estratégicos.<span class="tags">Landing page · Consultoria</span></span>
-        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </a>
-      <a class="row reveal" href="https://scteam.ndev.app.br/" target="_blank" rel="noopener" data-preview="img/teamsthefany.png">
-        <img class="row-img" src="img/teamsthefany.png" loading="lazy" alt="Site SC Team">
-        <span class="num row-num">04</span>
-        <span class="row-name">SC Team</span>
-        <span class="row-desc">Site pessoal para personal trainer com apresentação profissional e canal direto de contato para novos alunos.<span class="tags">Landing page · Fitness</span></span>
-        <svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </a>
-    </div>
-    <div class="rows-more reveal">
-      <p>E tem mais no forno. Esses são só alguns dos sites e sistemas já entregues — me chama que te mostro o portfólio completo.</p>
-      <a class="link-arrow" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20ver%20mais%20projetos%20de%20dev%20no%20seu%20portf%C3%B3lio." target="_blank" rel="noopener">Quero ver mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<div class="cursor-preview" id="cursorPreview" aria-hidden="true"><div class="cursor-preview-in"><img alt=""></div></div>
-
-<!-- ============ APPS ============ -->
-<section class="section apps" id="apps">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="label"><span class="num">03</span>Apps</p>
-        <h2 class="h2">Apps que cabem no <em>bolso</em> de quem usa.</h2>
-      </div>
-      <p class="lead">Aplicativos feitos do briefing até a publicação nas lojas — com a mesma lógica dos sites: rápido, bonito e sob medida.</p>
-    </div>
-
-    <div class="app-grid">
-      <article class="app reveal">
-        <span class="num">01</span>
-        <div class="app-stage">
-          <button class="phone" type="button" data-src="img/app/gb-01.png" data-gallery="gb"><img src="img/app/gb-01.png" alt="Tela inicial do app Guilherme Barbeiro, com agendamento, planos e horário de atendimento"></button>
-        </div>
-        <h3>Guilherme Barbeiro</h3>
-        <p>App da barbearia: o cliente agenda horário escolhendo serviço e profissional, acompanha os próprios horários, conhece os planos de assinatura e entra para o clube.</p>
-        <p class="tags">App · Barbearia · Agendamento · guilherme.barbeiro.ndev.app.br</p>
-        <div class="app-ctas">
-          <a class="btn btn-light" href="https://guilherme.barbeiro.ndev.app.br/" target="_blank" rel="noopener">Abrir o app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-        </div>
-      </article>
-
-      <article class="app reveal">
-        <span class="num">02</span>
-        <div class="app-stage">
-          <button class="phone" type="button" data-src="img/app/rs-01.png" data-gallery="rs"><img src="img/app/rs-01.png" alt="Tela de boas-vindas do Running Sheets"></button>
-          <button class="phone" type="button" data-src="img/app/rs-02.png" data-gallery="rs"><img src="img/app/rs-02.png" alt="Escolha de perfil: professor ou aluno"></button>
-          <button class="phone" type="button" data-src="img/app/rs-04.png" data-gallery="rs"><img src="img/app/rs-04.png" alt="Resumo das escolhas do onboarding"></button>
-        </div>
-        <h3>Running Sheets</h3>
-        <p>App de planilhas de corrida: o professor organiza treinos e acompanha a turma, o aluno recebe o plano na mão e evolui. Onboarding guiado por perfil e objetivo, para cada pessoa cair direto no espaço certo.</p>
-        <p class="tags">App · Corrida · Professor &amp; aluno · running-sheets.ndev.app.br</p>
-        <div class="app-ctas">
-          <button class="btn btn-light" id="demoOpen" type="button">Testar o onboarding</button>
-          <a class="btn btn-outline-light" href="https://running-sheets.ndev.app.br/onboarding" target="_blank" rel="noopener">Abrir o app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-        </div>
-      </article>
-    </div>
-
-    <div class="apps-cta reveal">
-      <div>
-        <h3>Tem uma ideia de app na <em>cabeça?</em></h3>
-        <p>Me conta em duas linhas o que ele precisa fazer — eu te digo o caminho mais curto até a loja.</p>
-      </div>
-      <a class="btn btn-light" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20conversar%20sobre%20um%20aplicativo%20mobile." target="_blank" rel="noopener">Conversar sobre app</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOTOGRAFIA ============ -->
-<section class="section" id="fotografia">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="label"><span class="num">04</span>Fotografia</p>
-        <h2 class="h2">Momentos que a Jules já <em>registrou.</em></h2>
-      </div>
-      <p class="lead">De um "vai nascer" até um "já nasceu" — cada fase merece ser guardada com carinho e um bom enquadramento.</p>
-    </div>
-
-    <div class="reveal">
-      <div class="tabs" role="tablist" aria-label="Categorias de fotografia">
-        <button class="tab" role="tab" id="tab-gestantes" aria-controls="g-gestantes" aria-selected="true">Gestantes<sup>03</sup></button>
-        <button class="tab" role="tab" id="tab-casamentos" aria-controls="g-casamentos" aria-selected="false" tabindex="-1">Casamentos &amp; Celebrações<sup>04</sup></button>
-        <button class="tab" role="tab" id="tab-partos" aria-controls="g-partos" aria-selected="false" tabindex="-1">Parto &amp; Recém-nascidos<sup>03</sup></button>
-      </div>
-
-      <div class="gallery" id="g-gestantes" role="tabpanel" aria-labelledby="tab-gestantes">
-        <button class="ph" type="button" data-src="img/gestantes/gestante-01.png" data-gallery="gestantes"><img src="img/gestantes/gestante-01.png" loading="lazy" alt="Casal em ensaio de gestante, abraçados"></button>
-        <button class="ph" type="button" data-src="img/gestantes/gestante-02.png" data-gallery="gestantes"><img src="img/gestantes/gestante-02.png" loading="lazy" alt="Gestante segurando a barriga em ensaio fotográfico"></button>
-        <button class="ph" type="button" data-src="img/gestantes/gestante-03.png" data-gallery="gestantes"><img src="img/gestantes/gestante-03.png" loading="lazy" alt="Casal na praia durante ensaio de gestante"></button>
-      </div>
-      <div class="gallery" id="g-casamentos" role="tabpanel" aria-labelledby="tab-casamentos" hidden>
-        <button class="ph" type="button" data-src="img/casamentos/wedding-01.png" data-gallery="casamentos"><img src="img/casamentos/wedding-01.png" loading="lazy" alt="Noiva em momento de celebração"></button>
-        <button class="ph" type="button" data-src="img/casamentos/wedding-02.png" data-gallery="casamentos"><img src="img/casamentos/wedding-02.png" loading="lazy" alt="Mãos dos noivos com alianças"></button>
-        <button class="ph" type="button" data-src="img/casamentos/wedding-03.png" data-gallery="casamentos"><img src="img/casamentos/wedding-03.png" loading="lazy" alt="Casal sorrindo em momento de casamento"></button>
-        <button class="ph" type="button" data-src="img/casamentos/wedding-04.png" data-gallery="casamentos"><img src="img/casamentos/wedding-04.png" loading="lazy" alt="Família celebrando com bolo e flores"></button>
-      </div>
-      <div class="gallery" id="g-partos" role="tabpanel" aria-labelledby="tab-partos" hidden>
-        <button class="ph" type="button" data-src="img/partos/Captura de tela 2026-07-29 161645.png" data-gallery="partos"><img src="img/partos/Captura de tela 2026-07-29 161645.png" loading="lazy" alt="Registro de parto com mãe e recém-nascido"></button>
-        <button class="ph" type="button" data-src="img/partos/Captura de tela 2026-07-29 161731.png" data-gallery="partos"><img src="img/partos/Captura de tela 2026-07-29 161731.png" loading="lazy" alt="Momento de carinho com família e bebê recém-nascido"></button>
-        <button class="ph" type="button" data-src="img/partos/image.png" data-gallery="partos"><img src="img/partos/image.png" loading="lazy" alt="Foto de parto e recém-nascido registrada por Jules"></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTATO ============ -->
-<section class="section contato" id="contato">
-  <div class="wrap">
-    <p class="label reveal"><span class="num">05</span>Contato</p>
-    <h2 class="reveal">Vamos criar <em>algo real?</em></h2>
-    <p class="lead reveal">Conta rapidinho o que você precisa e eu te respondo pessoalmente no WhatsApp — sem robô, sem formulário chato.</p>
-    <div class="reveal">
-      <a class="btn btn-light" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">WhatsApp (81) 99622-3189 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-    </div>
-
-    <div class="topics reveal">
-      <a class="topic" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20saber%20mais%20sobre%20ensaios%20fotogr%C3%A1ficos." target="_blank" rel="noopener">
-        <strong>Fotografia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></strong>
-        <span>Ensaios e cobertura de eventos</span>
-      </a>
-      <a class="topic" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20saber%20mais%20sobre%20marketing." target="_blank" rel="noopener">
-        <strong>Conteúdo &amp; marketing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></strong>
-        <span>Branding, social media e ads</span>
-      </a>
-      <a class="topic" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20saber%20mais%20sobre%20sites%20e%20sistemas." target="_blank" rel="noopener">
-        <strong>Sites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></strong>
-        <span>Sites, landing pages e sistemas</span>
-      </a>
-      <a class="topic" href="https://wa.me/5581996223189?text=Oi%20Jules!%20Quero%20conversar%20sobre%20um%20aplicativo%20mobile." target="_blank" rel="noopener">
-        <strong>Apps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></strong>
-        <span>Aplicativos mobile do zero à loja</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="wrap footer-in">
-    <a href="#hero" class="logo">jules<span>.</span></a>
-    <span>Recife, PE — Brasil · <a href="https://wa.me/5581996223189" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor;">WhatsApp</a></span>
-    <span>© <span id="year">2026</span> jules</span>
-  </div>
-</footer>
-
-<!-- ============ LIGHTBOX ============ -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-  <span class="lb-count" id="lbCount"></span>
-  <button class="lb-btn lb-close" id="lbClose" type="button">Fechar</button>
-  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Anterior">←</button>
-  <img id="lbImg" src="" alt="">
-  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Próxima">→</button>
-</div>
-
-<!-- ============ DEMO DO ONBOARDING ============ -->
-<div class="demo" id="demo" role="dialog" aria-modal="true" aria-label="Demonstração do onboarding do Running Sheets">
-  <div class="demo-bars" id="demoBars"><span class="on"></span><span></span><span></span><span></span></div>
-  <div class="demo-frame">
-    <button class="demo-close" id="demoClose" type="button">Fechar</button>
-    <img id="demoImg" src="img/app/rs-01.png" alt="Onboarding do Running Sheets">
-  </div>
-  <div class="demo-nav">
-    <button class="btn btn-outline-light" id="demoPrev" type="button">Voltar</button>
-    <button class="btn btn-light" id="demoNext" type="button">Continuar</button>
-  </div>
-</div>
-
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* ---------- header ---------- */
-  var header = document.getElementById('header');
-  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  /* ---------- menu mobile ---------- */
-  var menuBtn = document.getElementById('menuBtn');
-  var menu = document.getElementById('menu');
-  function setMenu(open){
-    document.body.classList.toggle('menu-open', open);
-    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.textContent = open ? 'Fechar' : 'Menu';
-  }
-  menuBtn.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')); });
-  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
-
-  /* ---------- reveal ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    reveals.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {rootMargin:'0px 0px -10% 0px', threshold:0.08});
-    reveals.forEach(function(el){ io.observe(el); });
-  }
-
-  /* ---------- marquee ---------- */
-  var marquee = document.getElementById('marquee');
-  if (!reduce) {
-    var track = marquee.querySelector('.marquee-track');
-    Array.prototype.slice.call(track.children).forEach(function(item){
-      var c = item.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
-    });
-    marquee.classList.add('running');
-  }
-
-  /* ---------- destaque: rolagem do print / placeholder ---------- */
-  var view = document.getElementById('featureView');
-  var fImg = view.querySelector('img');
-  function checkFeature(){
-    if (!fImg.naturalWidth) { view.classList.add('missing'); return; }
-    var tall = fImg.naturalHeight / fImg.naturalWidth > view.clientHeight / view.clientWidth;
-    view.classList.toggle('scrolling', tall && !reduce);
-  }
-  fImg.addEventListener('error', function(){ view.classList.add('missing'); });
-  if (fImg.complete) checkFeature(); else fImg.addEventListener('load', checkFeature);
-
-  /* ---------- telas de app sem imagem ---------- */
-  document.querySelectorAll('.phone img').forEach(function(img){
-    function fail(){
-      var ph = document.createElement('div');
-      ph.className = 'phone-empty'; ph.setAttribute('aria-hidden', 'true');
-      ph.textContent = 'tela em breve';
-      img.parentNode.replaceWith(ph);
-    }
-    if (img.complete && !img.naturalWidth) fail(); else img.addEventListener('error', fail);
-  });
-
-  /* ---------- prévia que segue o cursor ---------- */
-  var preview = document.getElementById('cursorPreview');
-  var pImg = preview.querySelector('img');
-  var fine = window.matchMedia('(hover:hover) and (pointer:fine)');
-  var tx = 0, ty = 0, x = 0, y = 0, raf = null;
-  function loop(){
-    x += (tx - x) * (reduce ? 1 : .14); y += (ty - y) * (reduce ? 1 : .14);
-    preview.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-    raf = (Math.abs(tx - x) > .3 || Math.abs(ty - y) > .3) ? requestAnimationFrame(loop) : null;
-  }
-  function move(e){
-    tx = e.clientX + 24; ty = e.clientY - preview.offsetHeight / 2;
-    if (!raf) raf = requestAnimationFrame(loop);
-  }
-  document.querySelectorAll('.row').forEach(function(row){
-    row.addEventListener('mouseenter', function(e){
-      if (!fine.matches || window.innerWidth <= 860) return;
-      pImg.src = row.dataset.preview;
-      if (!preview.classList.contains('on')) { tx = x = e.clientX + 24; ty = y = e.clientY - preview.offsetHeight / 2; loop(); }
-      preview.classList.add('on');
-    });
-    row.addEventListener('mousemove', move);
-    row.addEventListener('mouseleave', function(){ preview.classList.remove('on'); });
-  });
-
-  /* ---------- abas de fotografia ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  function selectTab(tab){
-    tabs.forEach(function(t){
-      var on = t === tab;
-      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-  }
-  tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ selectTab(t); });
-    t.addEventListener('keydown', function(e){
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      var n = tabs[(i + d + tabs.length) % tabs.length]; selectTab(n); n.focus();
-    });
-  });
-
-  /* ---------- lightbox ---------- */
-  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
-  var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext');
-  var set = [], idx = 0, opener = null;
-  function render(){
-    var el = set[idx];
-    lbImg.src = el.dataset.src; lbImg.alt = el.querySelector('img') ? el.querySelector('img').alt : '';
-    lbCount.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(set.length).padStart(2, '0');
-    lbPrev.hidden = lbNext.hidden = set.length < 2;
-  }
-  function openLb(el){
-    set = Array.prototype.slice.call(document.querySelectorAll('[data-gallery="' + el.dataset.gallery + '"]'));
-    idx = set.indexOf(el); opener = el; render();
-    lb.classList.add('active'); document.body.style.overflow = 'hidden';
-    document.getElementById('lbClose').focus();
-  }
-  function closeLb(){
-    lb.classList.remove('active'); document.body.style.overflow = '';
-    if (opener) opener.focus();
-  }
-  function step(d){ idx = (idx + d + set.length) % set.length; render(); }
-  document.addEventListener('click', function(e){
-    var el = e.target.closest('[data-gallery]');
-    if (el) openLb(el);
-  });
-  document.getElementById('lbClose').addEventListener('click', closeLb);
-  lbPrev.addEventListener('click', function(){ step(-1); });
-  lbNext.addEventListener('click', function(){ step(1); });
-  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
-
-  /* ---------- demo do onboarding ---------- */
-  var demo = document.getElementById('demo');
-  var shots  = ['img/app/rs-01.png','img/app/rs-02.png','img/app/rs-03.png','img/app/rs-04.png'];
-  var labels = ['Começar','Continuar','Continuar','Entrar no meu espaço'];
-  var di = 0;
-  var dImg = document.getElementById('demoImg'), bars = document.getElementById('demoBars').children;
-  var dNext = document.getElementById('demoNext'), dPrev = document.getElementById('demoPrev');
-  function dRender(){
-    dImg.src = shots[di]; dNext.textContent = labels[di];
-    dPrev.style.visibility = di === 0 ? 'hidden' : 'visible';
-    for (var b = 0; b < bars.length; b++) bars[b].classList.toggle('on', b <= di);
-  }
-  function dOpen(){ di = 0; dRender(); demo.classList.add('active'); document.body.style.overflow = 'hidden'; dNext.focus(); }
-  function dShut(){ demo.classList.remove('active'); document.body.style.overflow = ''; document.getElementById('demoOpen').focus(); }
-  document.getElementById('demoOpen').addEventListener('click', dOpen);
-  document.getElementById('demoClose').addEventListener('click', dShut);
-  dNext.addEventListener('click', function(){ if (di >= shots.length - 1) { dShut(); return; } di++; dRender(); });
-  dPrev.addEventListener('click', function(){ if (di > 0) { di--; dRender(); } });
-  demo.addEventListener('click', function(e){ if (e.target === demo) dShut(); });
-
-  /* ---------- teclado ---------- */
-  document.addEventListener('keydown', function(e){
-    if (lb.classList.contains('active')) {
-      if (e.key === 'Escape') closeLb();
-      if (e.key === 'ArrowRight') step(1);
-      if (e.key === 'ArrowLeft') step(-1);
-    } else if (demo.classList.contains('active')) {
-      if (e.key === 'Escape') dShut();
-      if (e.key === 'ArrowRight') dNext.click();
-      if (e.key === 'ArrowLeft') dPrev.click();
-    } else if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
-      setMenu(false); menuBtn.focus();
-    }
-  });
-})();
-</script>
-
+  <script src="js/main.js" defer></script>
 </body>
 </html>
