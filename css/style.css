@@ -228,7 +228,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; margin-bottom: 36px; }
 .section-head__text { margin: 0; max-width: 38ch; font-size: 16px; line-height: 1.6; color: var(--gray); }
 
-.shot { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: #f2f2f2; border: 1px solid #eee; }
+.shot { aspect-ratio: 2 / 1; overflow: hidden; border-radius: 6px; background: #f2f2f2; border: 1px solid #eee; }
 .shot--wide { aspect-ratio: 16 / 8; }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s ease; }
 
